@@ -109,17 +109,19 @@ export default function ImageSlider() {
                 options={{
                   //type: 'loop',
                   perPage: 1,
-                  arrows: true,
-                  height: '50vh',
-                  width: '100vw',
-                  pagination: true,
+                  arrows: project.images.length > 1,     // Hide arrows/dots when there is only one image
+                  pagination: project.images.length > 1,
+                  // Size comes from ImageSlider2.scss (.project-img-holder) so the
+                  // image area fills the card instead of a fixed 100vw x 50vh box
+                  width: '100%',
+                  height: '100%',
                   autoHeight: false,
                   trimSpace: true,
                 }}
               >
                 {project.images.map((src, i) => (
                   <SplideSlide key={i} className="true-img">
-                    <img src={src} alt={src.title} className="project-img" />
+                    <img src={src} alt={`${project.title} screenshot ${i + 1}`} className="project-img" />
                   </SplideSlide>
                 ))}
               </Splide>
